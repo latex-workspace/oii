@@ -1,0 +1,325 @@
+%&../.preamble
+\endofdump
+\usetikzlibrary{patterns}
+\usetikzlibrary{external}
+\tikzset{external/system call={pdflatex --shell-escape --fmt=../.preamble --halt-on-error -jobname "\image" "\endofdump\texsource"}}
+\tikzexternalize[prefix=tikz/]
+
+\title{Problemi ois}
+\author{Mattia Marini}
+\date{2024}
+
+\begin{document}
+\maketitle
+
+\section[Tetris tiling (tetristiling)]{Tetris tiling (\protect\href{https://training.olinfo.it/task/ois_tetristiling}{\texttt{tetristiling}})}
+La logica da base sta "nell'arrotolare" i pezzi disponibili fino ad arrivare al centro. Per fare ciò si può procedere disponendo i pezzi in questa logica:
+\bigbox{
+	L'idea è di cominciare la riga con pezzi di tipo "$ T $"
+	\tikz[scale=0.2]{\draw [thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);}
+	e riempirla con pezzi di tipo a pezzi di tipo "$ Z $"
+	\tikz[scale=0.2]{
+		\draw [thick, pattern=north east lines](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+	}
+	fino in fondo. Sarà leggermente diverso nel caso di $ N $ pari o dispari
+}
+\vskip3mm
+\begin{minipage}[t]{0.48\textwidth}
+	\centering
+	$ N $ pari
+	\vskip3mm
+	\begin{tikzpicture}[scale = 0.6]
+		\draw[help lines] (0,0) grid (7,7);
+
+		\draw [thick](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+		\begin{scope}[ shift={(2,0)}]
+			\draw [thick, pattern=north east lines](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+		\end{scope}
+		\begin{scope}[ shift={(4,0)}]
+			\draw [thick](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+		\end{scope}
+
+		\begin{scope}[ shift={(7,7)}, rotate=180,]
+			\draw [thick](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+			\begin{scope}[ shift={(2,0)}]
+				\draw [thick, pattern=north east lines](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+			\end{scope}
+			\begin{scope}[ shift={(4,0)}]
+				\draw [thick](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+			\end{scope}
+		\end{scope}
+
+
+		\begin{scope}[ shift={(7,3)}, rotate= 90]
+			\draw [thick](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+		\end{scope}
+		\begin{scope}[ shift={(7,1)}, rotate=90]
+			\draw [thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--cycle;
+		\end{scope}
+
+		%left
+		\begin{scope}[ shift={(2,1)}, rotate= 90]
+			\draw [thick, pattern=north east lines](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+		\end{scope}
+		\begin{scope}[ shift={(0,6)}, rotate=-90]
+			\draw [thick](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+		\end{scope}
+
+		% \begin{scope}[ shift={(7,7)}, rotate=90,]
+		% \draw [thick](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+		% \begin{scope}[ shift={(2,0)}]
+		% 	\draw [thick](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+		% \end{scope}
+		% \begin{scope}[ shift={(4,0)}]
+		% 	\draw [thick](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+		% \end{scope}
+		% \end{scope}
+
+		% \begin{scope}[ shift={(7,0)}, rotate=90,]
+		%   \draw [thick](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+		% \end{scope}
+
+		% \begin{scope}[ shift={(7,7)}, rotate=90,]
+		%   \draw [thick](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+		% \end{scope}
+
+
+	\end{tikzpicture}
+\end{minipage}
+%
+\begin{minipage}[t]{0.48\textwidth}
+	\centering
+	$ N $ dispari
+	\vskip3mm
+	\begin{tikzpicture}[scale = 0.6]
+		\draw[help lines] (0,0) grid (8,8);
+
+		\draw [thick](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+		\begin{scope}[ shift={(2,0)}]
+			\draw [thick, pattern=north east lines](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+		\end{scope}
+		\begin{scope}[ shift={(4,0)}]
+			\draw [thick](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+		\end{scope}
+
+		\begin{scope}[ shift={(8,8)}, rotate=180,]
+			\draw [thick](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+			\begin{scope}[ shift={(2,0)}]
+				\draw [thick, pattern=north east lines](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+			\end{scope}
+			\begin{scope}[ shift={(4,0)}]
+				\draw [thick](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+			\end{scope}
+		\end{scope}
+
+
+		\begin{scope}[ shift={(8,2)}, rotate= 90]
+			\draw [thick](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+		\end{scope}
+		\begin{scope}[ shift={(8,4)}, rotate= 90]
+			\draw [thick,pattern=north east lines](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+		\end{scope}
+		\begin{scope}[ shift={(8,0)}, rotate=90]
+			\draw [thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--cycle;
+		\end{scope}
+
+		%left
+		\begin{scope}[ shift={(2,1)}, rotate= 90]
+			\draw [thick, pattern=north east lines](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+		\end{scope}
+		\begin{scope}[ shift={(2,3)}, rotate= 90]
+			\draw [thick](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+		\end{scope}
+		\begin{scope}[ shift={(0,8)}, rotate=-90]
+			\draw [thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+		\end{scope}
+	\end{tikzpicture}
+\end{minipage}
+\vskip3mm
+Come si vede in ambo i casi è possibile "chiudere l'anello" in in modo perfetto. Sarà dunque possibile re-iterare il medesimo procedimento fino a quando si sarà arrivati al centro del quadrato. Siccome il quadrato interno si restringe ogni giro di 4 blocchi, il quadrato non riempito al centro può avere dimensione {\ttfamily 0x0, 1x1, 2x2 o 3x3 }. Vediamo ora come gestire questi quattro casi.
+\begin{itemize}
+	\item {\ttfamily 0x0}: non ci sono spazi vuoti, la soluzione è per forza la migliore possibile
+	\item {\ttfamily 1x1}: c'è un singolo spazio vuoto, dunque è impossibile ci sia una soluzione migliore, in quanto ogni pezzo a nostra disposizione occupa $ 4 $ blocchi
+	\item {\ttfamily 2x2}: in questo caso c'è spazio per un altro blocco. L'idea è di trovare a mano una soluzione per il quadrato più piccolo di lato $ L $ tale per cui $ L $ è multiplo di 2 e non avanzino blocchi vuoti. Così facendo possiamo riempire i bordi con il procedimento descritto sopra fino a quando avanza un quadrato vuoto al centro, che possiamo riempire con la soluzione perfetta appena trovata. Smanettando un po' si riesce a trovare la seguente soluzione di lato 10:
+
+	      \begin{figure}[H]
+		      \begin{center}
+			      \begin{tikzpicture}[scale = 0.6]
+				      \draw [help lines](0,0)grid(10,10);
+				      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \begin{scope}[ shift={(3,0)}]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+				      \begin{scope}[ shift={(6,0)}]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(10,0)}, rotate=90]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+				      \begin{scope}[ shift={(10,3)}, rotate=90]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+				      \begin{scope}[ shift={(10,6)}, rotate=90]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+
+
+				      \begin{scope}[ shift={(10,10)}, rotate=180]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(0,4)}, rotate=-90]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+				      \begin{scope}[ shift={(0,7)}, rotate=-90]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+				      \begin{scope}[ shift={(0,10)}, rotate=-90]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(1,8)}]
+					      \draw [thick, pattern=dots](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+				      \end{scope}
+				      \begin{scope}[ shift={(3,8)}]
+					      \draw [thick, pattern=dots ](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+				      \end{scope}
+				      \begin{scope}[ shift={(5,8)}]
+					      \draw [thick, pattern=dots](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(5,1)}, xscale=-1]
+					      \draw [thick,pattern=dots ](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+				      \end{scope}
+				      \begin{scope}[ shift={(8,1)}, xscale=-1]
+					      \draw [thick, pattern=dots](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(10,0)}, rotate=90]
+					      \begin{scope}[ shift={(5,1)}, xscale=-1]
+						      \draw [thick, pattern=dots](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+					      \end{scope}
+					      \begin{scope}[ shift={(8,1)}, xscale=-1]
+						      \draw [thick,pattern=dots ](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+					      \end{scope}
+				      \end{scope}
+
+
+				      \begin{scope}[ shift={(0,10)}, rotate=-90]
+					      \begin{scope}[ shift={(5,1)}, xscale=-1]
+						      \draw [thick,pattern=dots ](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+					      \end{scope}
+					      \begin{scope}[ shift={(8,1)}, xscale=-1]
+						      \draw [thick, pattern=dots](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+					      \end{scope}
+				      \end{scope}
+
+				      \begin{scope}[ shift={(7,8)}, rotate=180]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(2,6)} ]
+					      \draw [thick,pattern=dots ](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(2,3)} ]
+					      \draw [thick, pattern=dots](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(6,6)}, rotate=180]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(5,5)}, rotate=270]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(6,7)}, rotate=-90]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+			      \end{tikzpicture}
+		      \end{center}
+		      \caption{Configurazione ideale per una griglia {\ttfamily 10x10}}
+		      \label{10x10}
+	      \end{figure}
+	\item {\ttfamily 3x3}: Lo stesso discorso fatto nel caso del {\ttfamily 2x2} vale in questo. Si può trovare una configurazione ottima per una griglia {\ttfamily 7x7}
+
+	      \begin{figure}[H]
+		      \begin{center}
+			      \begin{tikzpicture}[scale = 0.6]
+				      \draw [help lines](0,0)grid(7,7);
+
+
+				      \begin{scope}[ shift={(0,3)}, rotate=-90]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(1,0)}]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(7,0)}, rotate=90]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(6,7)}, rotate=180]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(0,7)}, rotate=-90]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(4,5)}, rotate=180]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(5,2)}, rotate=90]
+					      \draw[thick, pattern=north east lines](0,0)--(3,0)--(3,1)--(2,1) -- (2,2)-- (1,2)--(1,1)--(0,1)--(0,0);
+				      \end{scope}
+
+
+				      \begin{scope}[ shift={(0,2)} ]
+					      \draw [thick, pattern=dots](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(3,0)} ]
+					      \draw [thick, pattern=dots](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(7,4)},rotate=90 ]
+					      \draw [thick, pattern=dots](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+				      \end{scope}
+				      \begin{scope}[ shift={(7,2)},rotate=90 ]
+					      \draw [thick, pattern=dots](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+				      \end{scope}
+
+				      \begin{scope}[ shift={(1,5)} ]
+					      \draw [thick, pattern=dots](0,2)--(0,1)--(1,1)--(1,0) -- (3,0)-- (3,1)--(2,1)--(2,2)--(0,2);
+				      \end{scope}
+
+			      \end{tikzpicture}
+			      \caption{Configurazione ideale per griglia {\ttfamily7x7}}
+			      \label{7x7}
+		      \end{center}
+	      \end{figure}
+	      come si nota in questo caso avanza 1 quadrato vuoto. La soluzione è comunque per forza ottima in quanto non è possibile aggiungere altri pezzi in quanto hanno tutti area 4
+\end{itemize}
+Rimangono ora dei casi limite, in particolare tutti quelli per cui $ N<10 $. Questi casi vanno gestiti singolarmente in quanto sono troppo piccola per iterare la logica degli "anelli". In partiolare abbiamo che:
+\begin{itemize}
+	\item $ N = 1,2 $ è immediato affermare che non ci stia alcun pezzo
+	\item $ N = 3 $ è immediato affermare che ci stia solo un pezzo
+	\item $ N = 4,5 $, casi gestiti dalla iterazione ad "anello"
+	\item $ N = 6 $, questo è il caso più sbifido. In particolare, tramite l'iterazione ad "anello" si arriva ad avere un quadrato {\ttfamily 2x2} al centro, ma non è possibile fare di meglio. Dimostrare che questa sia la soluzione ottima è difficile
+	\item $ N = 7 $, la soluzione ottima la abbiamo gia calcolata a mano, vedi figura \ref{7x7}
+	\item $ N = 8, 9 $ casi gestiti dalla iterazione ad "anello"
+	\item $ N = 10 $ la soluzione ottima la abbiamo gia calcolata a mano, vedi figura \ref{10x10}
+\end{itemize}
+\subsubsection*{Complessità}
+\begin{itemize}
+	\item Il numero massimo di blocchi è calcolabile in tempo costante $ O\left(1\right) $
+	\item La configurazione è calcolabile in maniera \underline{greedy}, iterando su una matrice {\ttfamily NxN}, con complessita $ O\left(N^2 \right) $
+\end{itemize}
+La complessità e dunque di $ O \left(N^2 \right) $
+\end{document}
