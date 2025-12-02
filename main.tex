@@ -1,9 +1,6 @@
 %&../.preamble
-\endofdump
+\externalize{../.preamble}
 \usetikzlibrary{patterns}
-\usetikzlibrary{external}
-\tikzset{external/system call={pdflatex --shell-escape --fmt=../.preamble --halt-on-error -jobname "\image" "\endofdump\texsource"}}
-\tikzexternalize[prefix=tikz/]
 
 \title{Problemi ois}
 \author{Mattia Marini}
